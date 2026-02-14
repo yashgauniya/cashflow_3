@@ -1,0 +1,121 @@
+.container {
+  width: 100%;
+}
+.bg_gradient {
+  background: linear-gradient(135deg, hsl(199 89% 48%) 0%, hsl(172 66% 50%) 100%);
+}
+.text_color_brad {
+  color: #12a7e2;
+}
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 90s linear infinite;
+  
+}
+.animate-scroll:hover {
+  animation-play-state: paused;
+}
+
+/* ===== Dark Theme Select ===== */
+.dark-select {
+  background-color: rgba(0, 0, 0, 0.4);
+  color: #ffffff;
+}
+
+/* Dropdown options */
+.dark-select option {
+  background-color: #050b1a; /* theme bg */
+  color: #e5e7eb; /* gray-200 */
+}
+
+/* Selected option */
+.dark-select option:checked {
+  background-color: #0ea5e9; /* sky-500 */
+  color: #020617;
+}
+
+/* ===== Dark Theme Scrollbar (Notifications) ===== */
+.dark-ui-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.dark-ui-scrollbar::-webkit-scrollbar-track {
+  background: transparent; /* no visible track */
+}
+
+.dark-ui-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.18); /* soft light for dark bg */
+  border-radius: 999px;
+}
+
+/* ❌ NO hover effect */
+.dark-ui-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+.card-glow:hover {
+  box-shadow: 0 0 40px rgba(56,189,248,0.15);
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1400px;
+  }
+}
+@media (max-width: 1024px) {
+  .container {
+    max-width: 1300px;
+  }
+}
+@media (max-width: 767px) {
+  .container {
+    max-width: 1000px;
+  }
+  .phone_view_font {
+    font-size: 30px;
+  }
+  .phone_view_justify {
+    justify-content: space-between;
+  }
+  .border_t_b {
+            border-top: 1px solid #ffffff26;
+        border-bottom: 1px solid #ffffff26;
+        padding: 30px 0;
+  }
+  .phone_view_stats_cout_padding {
+    padding: 30px 20px;
+  }
+  .phone_view_cashout_section .phone_view_item_box {
+            width: 47%;
+        display: inline-block;
+        text-align: center;
+        margin: 1.5%;
+  }
+  .phone_view_cashout_section .phone_view_item_box img {
+            margin: 0 auto 5px;
+  }
+  .phone_view_cta {
+            padding: 20px;
+        background: #101522;
+        font-size: 14px;
+  }
+}
