@@ -7,60 +7,46 @@ import toast from "react-hot-toast";
 export const Signup = ({ backToLogin }) => {
   const [showPassword, setShowPassword] = useState(false);
 
+  // STATES
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
-  // signup function call with toast
+  // SIGNUP FUNCTION
   const handleSignup = async () => {
+    if (loading) return;
+
+    toast.dismiss();
     setErrors({});
 
-    // Input Field validation
-    const validationErrors = validateSignup({
-      username,
-      email,
-      password,
-    });
+    const validationErrors = validateSignup({ username, email, password });
 
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
-      toast.error("Please fix the form errors");
+      toast.error("Please fix the form errors", { id: "signup-validation" });
       return;
     }
 
     setLoading(true);
-
-    //  Show loading toast
-    const toastId = toast.loading("Creating account...");
+    toast.loading("Creating account...", { id: "signup-loading" });
 
     try {
-      await signupUser({
-        username,
-        email,
-        password,
-      });
+      const res = await signupUser({ username, email, password });
+      toast.dismiss("signup-loading");
+      toast.success(res.message, { id: "signup-success" });
 
-      // dismiss loading
-      toast.dismiss(toastId);
-
-      //  Success toast
-      toast.success("Signup successfully");
-
+      
       backToLogin();
-
     } catch (err) {
-      toast.dismiss(toastId);
+      toast.dismiss("signup-loading");
 
       if (err.response?.data?.errors) {
         setErrors(err.response.data.errors);
-        toast.error("Please check your details");
+        toast.error("Please check your details", { id: "signup-error" });
       } else {
-        toast.error(
-          err.response?.data?.message || "Signup failed "
-        );
+        toast.error(err.response?.data?.message || "Signup failed", { id: "signup-error" });
       }
     } finally {
       setLoading(false);
@@ -71,6 +57,7 @@ export const Signup = ({ backToLogin }) => {
     <div className="bg-gradient-to-br border border-white/10 bg-white/[0.03] backdrop-blur-xl p-4 md:p-5 shadow-xl from-[#050b1a] via-[#050b1a] to-[#020617] rounded-2xl">
       <div className="w-full max-w-md text-center">
 
+        {/* Logo */}
         <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-r from-cyan-400 to-teal-400 text-black font-bold text-xl">
           $
         </div>
@@ -94,9 +81,7 @@ export const Signup = ({ backToLogin }) => {
               />
             </div>
             {errors.username && (
-              <p className="text-red-400 text-xs mt-1">
-                {errors.username[0]}
-              </p>
+              <p className="text-red-400 text-xs mt-1">{errors.username[0]}</p>
             )}
           </div>
 
@@ -114,9 +99,7 @@ export const Signup = ({ backToLogin }) => {
               />
             </div>
             {errors.email && (
-              <p className="text-red-400 text-xs mt-1">
-                {errors.email[0]}
-              </p>
+              <p className="text-red-400 text-xs mt-1">{errors.email[0]}</p>
             )}
           </div>
 
@@ -144,7 +127,6 @@ export const Signup = ({ backToLogin }) => {
                 />
               )}
             </div>
-
             {errors.password && (
               <ul className="text-red-400 text-xs mt-1 list-disc ml-4">
                 {errors.password.map((err, i) => (
@@ -158,10 +140,50 @@ export const Signup = ({ backToLogin }) => {
           <button
             onClick={handleSignup}
             disabled={loading}
-            className="w-full mt-3 relative h-12 px-8 rounded-xl bg_gradient text-black font-semibold inline-flex items-center justify-center gap-2 overflow-hidden"
+            className="w-full mt-3 group cursor-pointer mr-[10px] relative h-12 px-8 rounded-xl bg_gradient text-black font-semibold inline-flex items-center justify-center gap-2 overflow-hidden disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            {loading ? "Creating Account..." : "Create Account →"}
+            <span className="relative z-10">
+              {loading ? "Creating Account..." : "Create Account →"}
+            </span>
+            <span className="absolute top-0 -left-1/2 w-1/2 h-full bg-white/40 skew-x-12 
+                            group-hover:left-full transition-all duration-700"></span>
           </button>
+
+          {/* Google Button */}
+          <button
+            className="group relative h-12 w-full px-6 rounded-xl
+                      inline-flex items-center justify-center gap-3
+                      border border-white/15 bg-white/[0.03]
+                      text-white font-medium
+                      overflow-hidden transition-all duration-300
+                      hover:border-white/30
+                      hover:shadow-[0_0_25px_rgba(148,163,184,0.25)] mt-3 cursor-pointer"
+          >
+            <span className="absolute inset-0 -translate-x-full
+                        bg-gradient-to-r from-slate-300/20 via-slate-200/30 to-slate-300/20
+                        transition-transform duration-500 ease-out
+                        group-hover:translate-x-0"
+            />
+            <img
+              src="https://www.svgrepo.com/show/475656/google-color.svg"
+              alt="Google"
+              className="relative z-10 w-5 h-5"
+            />
+            <span className="relative z-10">
+              Continue with Google
+            </span>
+          </button>
+
+          {/* Back to Login */}
+          <p className="text-sm text-gray-400 mt-3">
+            Already have an account?{" "}
+            <button
+              onClick={backToLogin}
+              className="text_color_brad hover:underline cursor-pointer"
+            >
+              Sign in
+            </button>
+          </p>
 
         </div>
       </div>

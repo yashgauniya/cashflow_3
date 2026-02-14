@@ -6,10 +6,11 @@ import App from './App.jsx'
 import { AuthProvider } from './context/AuthContext'
 
 createRoot(document.getElementById('root')).render(
-  <BrowserRouter basename="/survey2">
-    <AuthProvider>
-      <App />
-    </AuthProvider>
-  </BrowserRouter>  
- 
+  <StrictMode>
+    <BrowserRouter basename={import.meta.env.DEV ? "/" : "/survey2"}>
+      <AuthProvider>
+        <App />
+      </AuthProvider>
+    </BrowserRouter>
+  </StrictMode>
 )

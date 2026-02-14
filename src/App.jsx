@@ -1,6 +1,5 @@
 import { Routes, Route, useLocation } from "react-router-dom";
 import "./App.css";
-import { Toaster } from "react-hot-toast";
 
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
@@ -28,65 +27,70 @@ import { Affilliates } from "./Dashboard/Affilliates";
 import { NotificationPages } from "./Dashboard/NotificationPages";
 import { ToastProvider } from "./components/Account/ToastProvider";
 
+import ProtectedRoute from "./routes/ProtectedRoute";
+import PublicRoute from "./routes/PublicRoute";
+import AuthRedirect from "./routes/AuthRedirect";
 
 function App() {
   const location = useLocation();
 
-const hideLayoutRoutes = ["/login", "/signup", "/forgot-password"];
+  const hideLayoutRoutes = ["/login", "/signup", "/forgot-password"];
 
-const hideLayout = hideLayoutRoutes.some(
-  (path) => location.pathname.toLowerCase().startsWith(path)
-);
-
+  const hideLayout = hideLayoutRoutes.some((path) =>
+    location.pathname.toLowerCase().startsWith(path)
+  );
 
   return (
     <>
-     {/* Toast */}
-    <ToastProvider />
+      {/* Toast */}
+      <ToastProvider />
 
       {/* HEADER */}
       {!hideLayout && <Header />}
 
-        <div
-          id="main-content"
-          style={{
-            paddingRight: "var(--chat-offset)",
-            transition: "padding-right 0.3s ease",
-          }}
-       >
+      <div
+        id="main-content"
+        style={{
+          paddingRight: "var(--chat-offset)",
+          transition: "padding-right 0.3s ease",
+        }}
+      >
+        <Routes>
+          {/* ================= AUTH (PublicRoute applied) ================= */}
+          <Route element={<PublicRoute />}>
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+          </Route>
 
-      <Routes>
-        {/* AUTH */}
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
-        
+          {/* ================= PUBLIC ================= */}
+          <Route path="/" element={<Home />} />
+          <Route path="/contact-us" element={<ContactUs />} />
+          <Route path="/help-center" element={<HelpCenter />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms-of-service" element={<TermsOfService />} />
 
+          {/* ================= DASHBOARD (ProtectedRoute applied) ================= */}
+          <Route element={<ProtectedRoute />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/leaderboard" element={<Leaderboard />} />
+            <Route path="/rewards" element={<Rewards />} />
+            <Route path="/cashout" element={<CashOut />} />
+            <Route path="/settings" element={<Settings />} />
+            <Route path="/affilliates" element={<Affilliates />} />
+            <Route path="/notifications" element={<NotificationPages />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/featured-offers-pages" element={<FeaturedOffersPages />} />
+            <Route path="/offerwalls-pages" element={<OfferwallsPages />} />
+            <Route path="/activity-history" element={<ActivityHistory />} />
+          </Route>
 
+          {/* ================= CATCH-ALL (Random URL) ================= */}
+          <Route path="*" element={<AuthRedirect />} />
+        </Routes>
 
-        {/* PUBLIC */}
-        <Route path="/" element={<Home />} />
-        <Route path="/contact-us" element={<ContactUs />} />
-        <Route path="/help-center" element={<HelpCenter />} />
-        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-        <Route path="/terms-of-service" element={<TermsOfService />} />
-
-        {/* DASHBOARD */}
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/leaderboard" element={<Leaderboard />} />
-        <Route path="/rewards" element={<Rewards />} />
-        <Route path="/cashout" element={<CashOut />} />
-        <Route path="/settings" element={<Settings />} />
-        <Route path="/affilliates" element={<Affilliates />} />
-        <Route path="/notifications" element={<NotificationPages />} />
-        <Route path="/profile" element={<Profile />} />
-        <Route path="/featured-offers-pages" element={<FeaturedOffersPages />} />
-        <Route path="/offerwalls-pages" element={<OfferwallsPages />} />
-        <Route path="/activity-history" element={<ActivityHistory />} />
-      </Routes>
-
-      {/* FOOTER */}
-      {!hideLayout && <Footer />}
+        {/* FOOTER */}
+        {!hideLayout && <Footer />}
       </div>
     </>
   );

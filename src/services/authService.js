@@ -10,8 +10,22 @@ export const signupUser = async (data) => {
 export const loginUser = async (userData) => {
   try {
     const response = await axiosInstance.post("/sign-in", userData);
-    return response; 
+    return response;
   } catch (error) {
-    throw error; // Taaki Login.jsx ka catch block ise pakad sake
+    throw error;
   }
+};
+
+// Logout API
+export const logoutUser = async () => {
+  const response = await axiosInstance.post("/logout");
+  return response.data;
+};
+
+//  Forgot Password API
+export const forgotPasswordUser = async (email) => {
+  const response = await axiosInstance.post("/forgot-password", {
+    email: email,
+  });
+  return response.data;
 };

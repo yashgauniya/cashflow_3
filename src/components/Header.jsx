@@ -28,13 +28,14 @@ import { Signup } from "../components/Account/Signup";
 import { EarningsMarquee } from "../Dashboard/EarningsMarquee"
 import axios from "axios";
 
+import { useContext } from "react";
+import { AuthContext } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 export const Header = () => {
 
-
-
-
-
+const { logoutContext} = useContext(AuthContext);
+const navigate = useNavigate();
 
 
   const location = useLocation(); // ✅ ADDED
@@ -662,11 +663,22 @@ const handleMenuClose = () => {
                 >
                   <User size={16} />
               </Link>
-              <Link to="/"
+
+              <button
+                  onClick={async () => {
+                    await logoutContext();
+                    navigate("/");
+                  }}
+                  className="lg:block hidden hover:bg-sky-500/20 py-3 px-3 rounded-full text-gray-300 hover:text-white transition cursor-pointer"
+                >
+                  <LogOut size={16} />
+                </button>
+
+              {/* <Link to="/"
                   className="lg:block hidden  hover:bg-sky-500/20 py-3 px-3 rounded-full text-gray-300 hover:text-white transition cursor-pointer"
                 >
                   <LogOut size={16} />
-              </Link>
+              </Link> */}
 
               {/* MOBILE MENU BUTTON */}
               {/* <button
@@ -756,7 +768,14 @@ const handleMenuClose = () => {
                     <Link onClick={() => setOpen(false)} to="/rewards" className="p-2"><span className="flex gap-1 items-center"><Gift size={16} /> Rewards</span></Link>
                     <Link onClick={() => setOpen(false)} to="/leaderboard" className="p-2"><span className="flex gap-1 items-center"><Crown size={16} /> Leaderboard</span></Link>
                     <Link onClick={() => setOpen(false)} to="/profile" className="p-2"><span className="flex gap-1 items-center"><UserPen size={16} /> Profile</span></Link>
-                    <Link onClick={() => setOpen(false)} to="/" className="text-red-400 p-2"><span className="flex gap-1 items-center"><LogOut size={16} /> Logout</span></Link>
+                    <button onClick={async()=>{setOpen(false);
+                      await logoutContext();
+                      navigate("/")}}
+                       className="text-red-400 p-2 text-left">
+                          <span className="flex gap-1 items-center">
+                             <LogOut size={16}/> Logout
+                           </span>
+                    </button>
                   </>
                 )}
 

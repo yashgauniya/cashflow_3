@@ -14,32 +14,16 @@ import userIcon from '../assets/img/user_icon.jpg'
 
 import ProfilePopup from "./ProfilePopup";
 import { ActivityHistory } from './ActivityHistory';
-import { AuthContext } from '../context/AuthContext';
-import axios from 'axios';
+
+import { AuthContext } from "../context/AuthContext";
 
 
 
 export const Profile = () => {
   const [profileOpen, setProfileOpen] = useState(false);
   const { user } = useContext(AuthContext);
-
-  async function dataFetch(){
-       try {
-             // API call to fetch profile
-             const res = await axios.get('https://flexrewards.net/Backend_new/api/profile', {
-               headers: { Accept: 'application/json' }, // ensure server returns JSON
-               withCredentials: true // send cookies/session
-             });
-             console.log(res.data) // log response
-       } catch (error) {
-        console.log(`profile error is:`,error)
-       }
-  }
-
-      useEffect(()=>{
-        dataFetch() // call API on mount
-      }
-      ,[])
+   console.log(`user data is:`,user)
+   console.log(`user email is:`,user.email)
 
   return (
     <>

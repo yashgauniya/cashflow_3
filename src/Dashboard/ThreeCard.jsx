@@ -1,11 +1,14 @@
-import React, { useContext } from 'react'
+import React, { useContext, useEffect } from 'react'
 import { Wallet, TrendingUp, Calendar } from "lucide-react";
 import { Link } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
+import axios from 'axios';
 
 export const ThreeCard = () => {
 
        const { user } = useContext(AuthContext);
+
+     
 
   return (
     <>
