@@ -29,3 +29,9 @@ export const forgotPasswordUser = async (email) => {
   });
   return response.data;
 };
+
+// Reset Password API
+export const resetPasswordUser = async (data) => {
+  const response = await axiosInstance.post("/reset-password", data);
+  return response.data;
+};

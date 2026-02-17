@@ -14,44 +14,62 @@ export const Signup = ({ backToLogin }) => {
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
-  // SIGNUP FUNCTION
-  const handleSignup = async () => {
-    if (loading) return;
+  // helper function for clearing error
+  const clearFieldError = (field) => {
+    setErrors((prev) => {
+      if (!prev[field]) return prev;
 
-    toast.dismiss();
-    setErrors({});
-
-    const validationErrors = validateSignup({ username, email, password });
-
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      toast.error("Please fix the form errors", { id: "signup-validation" });
-      return;
-    }
-
-    setLoading(true);
-    toast.loading("Creating account...", { id: "signup-loading" });
-
-    try {
-      const res = await signupUser({ username, email, password });
-      toast.dismiss("signup-loading");
-      toast.success(res.message, { id: "signup-success" });
-
-      
-      backToLogin();
-    } catch (err) {
-      toast.dismiss("signup-loading");
-
-      if (err.response?.data?.errors) {
-        setErrors(err.response.data.errors);
-        toast.error("Please check your details", { id: "signup-error" });
-      } else {
-        toast.error(err.response?.data?.message || "Signup failed", { id: "signup-error" });
-      }
-    } finally {
-      setLoading(false);
-    }
+      const updatedErrors = { ...prev };
+      delete updatedErrors[field];
+      return updatedErrors;
+    });
   };
+
+  // SIGNUP FUNCTION
+  
+ const handleSignup = async () => {
+  if (loading) return;
+
+  toast.dismiss();
+  setErrors({});
+
+  // signup form input validation
+  const validationErrors = validateSignup({ username, email, password });
+
+  
+  if (Object.keys(validationErrors).length > 0) {
+    setErrors(validationErrors);
+    return;
+  }
+
+  setLoading(true);
+  toast.loading("Creating account...", { id: "signup-loading" });
+
+  try {
+    // signup api call -> request send
+    const res = await signupUser({ username, email, password });
+
+    toast.dismiss("signup-loading");
+    toast.success(res.message, { id: "signup-success" });
+
+    backToLogin();
+  } catch (err) {
+    toast.dismiss("signup-loading");
+
+    if (err.response?.data?.errors) {
+      setErrors(err.response.data.errors);
+      
+    } else {
+      toast.error(
+        err.response?.data?.message || "Signup failed",
+        { id: "signup-error" }
+      );
+    }
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   return (
     <div className="bg-gradient-to-br border border-white/10 bg-white/[0.03] backdrop-blur-xl p-4 md:p-5 shadow-xl from-[#050b1a] via-[#050b1a] to-[#020617] rounded-2xl">

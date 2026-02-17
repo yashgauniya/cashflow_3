@@ -21,9 +21,8 @@ import { AuthContext } from "../context/AuthContext";
 
 export const Profile = () => {
   const [profileOpen, setProfileOpen] = useState(false);
-  const { user } = useContext(AuthContext);
-   console.log(`user data is:`,user)
-   console.log(`user email is:`,user.email)
+  const { user, profile } = useContext(AuthContext);
+    console.log("Profile:", profile);
 
   return (
     <>
@@ -43,7 +42,7 @@ export const Profile = () => {
             <div className="w-full text-center sm:text-left">
                 {/* NAME + LEVEL */}
                 <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                <h2 className="text-2xl font-semibold">{user?.username || 'John Doe'}</h2>
+                <h2 className="text-2xl font-semibold">{profile?.username || 'John Doe'}</h2>
 
                 <span className="mx-auto sm:mx-0 w-fit flex items-center gap-1 text-sm px-3 py-1 rounded-full bg-purple-500/20 text-purple-400">
                     <Star size={14} /> Level 5
@@ -52,7 +51,7 @@ export const Profile = () => {
 
                 {/* EMAIL */}
                 <p className="text-gray-400 mt-1">
-                 {user?.email || 'john.doe@example.com'}
+                 {profile?.email || 'john.doe@example.com'}
                 </p>
 
                 {/* PROGRESS */}
@@ -77,7 +76,7 @@ export const Profile = () => {
 
           <button 
           onClick={() => {
-          console.log("clicked");
+          
           setProfileOpen(true);
         }}
           className="flex w-38 md:m-0 m-auto items-center cursor-pointer gap-2 px-5 py-2 rounded-xl border border-white/15 hover:bg-white/5 transition">

@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation, Navigate } from "react-router-dom";
 import "./App.css";
 
 import { Header } from "./components/Header";
@@ -30,9 +30,14 @@ import { ToastProvider } from "./components/Account/ToastProvider";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import PublicRoute from "./routes/PublicRoute";
 import AuthRedirect from "./routes/AuthRedirect";
+import { useContext } from "react";
+import { AuthContext } from "./context/AuthContext";
+import { ResetPassword } from "./Pages/auth/ResetPassword";
+import ResetPasswordModalPage from "./Pages/ResetPasswordModalPage";
 
 function App() {
   const location = useLocation();
+    const {user} = useContext(AuthContext)
 
   const hideLayoutRoutes = ["/login", "/signup", "/forgot-password"];
 
@@ -61,10 +66,12 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPasswordModalPage />} />
           </Route>
 
           {/* ================= PUBLIC ================= */}
-          <Route path="/" element={<Home />} />
+         <Route path="/" element={user ? <Navigate to="/dashboard" replace /> : <Home />} />
+
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/help-center" element={<HelpCenter />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />

@@ -3,12 +3,15 @@ import { useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
 
 const ProtectedRoute = () => {
-  const { user } = useContext(AuthContext);
+  const { user, authLoading } = useContext(AuthContext);
 
-  // agar user login nahi hai → login page
-  if (!user) return <Navigate to="/login" replace />;
+  //  jab tak auth decide ho raha hai
+  if (authLoading) return null; // ya loader
 
-  // agar user login hai → andar ke saare routes render
+  //  not logged in
+  if (!user) return <Navigate to="/" replace />;
+
+  // ✅ logged in
   return <Outlet />;
 };
 

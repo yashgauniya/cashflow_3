@@ -49,28 +49,28 @@ export const validateSignup = ({ username, email, password }) => {
     passwordErrors.push("Password is required");
   } else {
     if (password.length < 8) {
-      passwordErrors.push("yPassword must be at least 8 characters");
+      passwordErrors.push("Password must be at least 8 characters");
     }
 
     if (password.length > 32) {
-      passwordErrors.push("yPassword must be 32 characters or less");
+      passwordErrors.push("Password must be 32 characters or less");
     }
 
     if (!/[A-Z]/.test(password)) {
-      passwordErrors.push("yPassword must contain at least one uppercase letter");
+      passwordErrors.push("Password must contain at least one uppercase letter");
     }
 
     if (!/[a-z]/.test(password)) {
-      passwordErrors.push("yPassword must contain at least one lowercase letter");
+      passwordErrors.push("Password must contain at least one lowercase letter");
     }
 
     if (!/[0-9]/.test(password)) {
-      passwordErrors.push("yPassword must contain at least one number");
+      passwordErrors.push("Password must contain at least one number");
     }
 
     if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
       passwordErrors.push(
-        "yPassword must contain at least one special character"
+        "Password must contain at least one special character"
       );
     }
   }

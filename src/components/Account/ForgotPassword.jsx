@@ -11,6 +11,8 @@ export const ForgotPassword = ({ backToLogin }) => {
 
   // Forgot Password function
   const handleForgot = async () => {
+    
+    //input validation
     if (!email.trim()) {
       toast.error("Email is required");
       return;
@@ -20,6 +22,7 @@ export const ForgotPassword = ({ backToLogin }) => {
     const toastId = toast.loading("Sending reset link...");
 
     try {
+      // api function call
       const res = await forgotPasswordContext(email);
 
       toast.dismiss(toastId);
